@@ -48,7 +48,7 @@ import warnings
 from functools import reduce
 
 import django.conf
-import django.dispatch
+
 import ldap
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
@@ -61,20 +61,11 @@ from .config import (
     LDAPSettings,
     _LDAPConfig,
 )
+from .signals import ldap_error, populate_user
 
 logger = _LDAPConfig.get_logger()
 
 
-# Exported signals
-
-# Allows clients to perform custom user population.
-# Passed arguments: user, ldap_user
-populate_user = django.dispatch.Signal()
-
-# Allows clients to inspect and perform special handling of LDAPError
-# exceptions. Exceptions raised by handlers will be propagated out.
-# Passed arguments: context, user, exception
-ldap_error = django.dispatch.Signal()
 
 
 _error_context_descriptions = {
